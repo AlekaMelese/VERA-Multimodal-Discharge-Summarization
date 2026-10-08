@@ -1,38 +1,4 @@
-"""
-07_kg_retrieval.py — Step 7 of v2 (multimodal) implementation.
-
-Implements the Knowledge-Graph (KG) retrieval layer per Recommended Approach
-(v2).md:
-
-  §6   How multimodal KG-RAG works (note + image keyed, leakage-safe)
-  §6.1 Three-tier rule for KG use:
-       Tier 1  → ALWAYS in prompt  (synonym / abbreviation normalisation)
-       Tier 2  → in prompt          (relations with BOTH endpoints in note / CXR)
-       Tier 3  → VERIFIER ONLY      (suggestive relations, never in prompt)
-  §6.2 Path B (RECOMMENDED): use Chest ImaGenome's pre-extracted RadLex
-       annotations directly — no custom RadLex linker.
-  §17  Agentic RAG:
-       - CRAG relevance grading (score each KG fact, discard weak)
-       - Self-RAG retrieve-or-skip (per section: text only / image only /
-         joint / skip)
-
-This module is MODEL-AGNOSTIC: it takes raw note + image-finding labels and
-returns ready-to-append KG context strings.  The training script (step 6) or
-inference script (step 8) calls into here.
-
-Dependencies (install once):
-  pip install scispacy
-  pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_md-0.5.4.tar.gz
-  # UMLS linker model (covers UMLS 2020AA subset; needs scispacy umls_linking pipe)
-
-Chest ImaGenome:
-  Download from PhysioNet → place at  Data/chest-imagenome/   (TODO: not auto-fetched here)
-
-If the optional dependencies are missing, the module falls back to a
-heuristic-only implementation so the pipeline still runs end-to-end (clear
-WARNING logged).  Replace the heuristics with full implementations once UMLS +
-Chest ImaGenome are available.
-"""
+"""Joint clinical-imaging knowledge-graph retrieval with the admissibility rule."""
 
 from __future__ import annotations
 

@@ -1,33 +1,5 @@
 #!/usr/bin/env python3
-"""E -- negative-retrieval stress test, corrected.
-
-    python3 12_negative_retrieval_test.py --limit 300
-
-CORRECTION (2026-08-23). The first version of this script was invalid: it
-injected the negatives AFTER the Tier-1/Tier-2 admissibility filter had already
-run, so they bypassed the one stage that actually rejects them. Both arms then
-scored identically (0.60) and the "drops" were pure `combined[:max_facts]`
-truncation. It measured nothing.
-
-This version injects into the RAW candidate pool, exactly where a real
-retrieval failure would put them, and attributes rejection to each stage:
-
-    raw candidates + injected negatives
-        -> [stage 1] §6.1 Tier-1/Tier-2 admissibility  (endpoints must be in
-                     THIS patient's note or THIS admission's CXR)
-        -> [stage 2] CRAG grade_relevance >= threshold
-        -> [stage 3] cap at max_facts
-        -> prompt
-
-Two negative types, same records, same protocol:
-  * EASY -- the shipped cross-specialty pool (11_stress_tests.NEGATIVE_FACTS:
-    dermatology / podiatry / dentistry). Needs no discrimination.
-  * HARD -- CIGSemantics.hard_negatives(): same Chest ImaGenome vocabulary,
-    plausible anatomy, verified ABSENT from this patient's scene graph.
-    Formally indistinguishable from a true Tier-2 fact.
-
-Retrieval-only. No generation, no GPU.
-"""
+"""Negative-retrieval stress test: trace injected facts through the retrieval stages."""
 import argparse, importlib.util, json, os, random, sys
 
 T = os.path.dirname(os.path.abspath(__file__))   # the src/ folder of this repository

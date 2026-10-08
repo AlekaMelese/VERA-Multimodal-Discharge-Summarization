@@ -1,48 +1,4 @@
-"""
-06_train_lora_medgemma.py — Step 6 of v2 (multimodal) implementation.
-
-LoRA fine-tuning per v2.md §9.  Two training modes:
-
-  --mode ft     plain SFT, no KG block in prompt          → runs/<m>/ft/<ts>/
-  --mode raft   RAFT: KG block + distractors in prompt    → runs/<m>/raft/<ts>/
-
-The RAFT mode teaches the model to attend to relevant KG facts (Tier 1/2 per
-§6.1) while ignoring distractor facts (irrelevant abbreviations and — once
-Chest ImaGenome is downloaded — RadLex findings absent from this CXR).  This
-is the central mechanism for the ablation rung "+RAFT beats bolt-on KG-RAG"
-in v2.md §12.
-
-Inputs:
-  data/multimodal_train_preprocessed.jsonl   (from step 4)
-  data/multimodal_val_preprocessed.jsonl
-
-Outputs (per run):
-  runs/<short_name>/<mode>/<timestamp>/
-    ├── adapter_config.json          (LoRA adapters)
-    ├── adapter_model.safetensors
-    ├── trainer_state.json
-    ├── training_args.bin
-    └── run_summary.json             (mode, distractor count, ...)
-
-Honest caveats:
-  • Text distractors use the COMMON_ABBREVS pool from 07_kg_retrieval.py until
-    scispaCy+UMLS is installed (then expand to full UMLS facts).
-  • Image distractors are empty until Chest ImaGenome is downloaded into
-    Data/chest-imagenome/ (then sample RadLex findings absent from this CXR).
-  • The KG block is masked out of labels (it is part of the prompt, so the
-    model attends to it but doesn't have to generate it).
-
-Usage:
-  # Smoke ft  (current baseline)
-  python3 06_train_lora_medgemma.py --pilot 100 --epochs 1 --mode ft
-
-  # Smoke raft (with KG block + 2 distractors)
-  python3 06_train_lora_medgemma.py --pilot 100 --epochs 1 --mode raft
-
-  # Full ft / raft runs
-  python3 06_train_lora_medgemma.py --epochs 3 --mode ft
-  python3 06_train_lora_medgemma.py --epochs 3 --mode raft
-"""
+"""LoRA fine-tuning (FT and RAFT) with fully sharded data parallelism."""
 
 from __future__ import annotations
 

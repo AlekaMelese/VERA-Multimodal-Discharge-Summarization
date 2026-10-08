@@ -1,52 +1,5 @@
 #!/usr/bin/env python3
-"""07b — Chest ImaGenome SEMANTIC relation layer (the missing KG edges).
-
-WHY THIS EXISTS
----------------
-`07_kg_retrieval.py` can emit exactly three relation types:
-
-    canonical_form   (37%)  renames a note term to its UMLS canonical name
-    abbreviation_of  (22%)  17-entry hardcoded dictionary
-    has_finding      (41%)  Chest ImaGenome anatomy -> finding label
-
-Two of the three are pure NORMALISATION -- they restate what the note already
-says. No `is_a`, no UMLS/SNOMED relation, no UMLS<->RadLex link is ever
-retrieved. A knowledge graph's value is its EDGES; this one has none, which is
-why the KG block measurably changes nothing (Tier-1 null across 4 models;
-ft_mm == raft on LLaVA).
-
-The edges are already on disk, shipped with Chest ImaGenome, and were never
-opened:
-
-    Data/chest-imagenome/semantics/label_to_UMLS_mapping.json   (165 KB)
-        CUI_info              422  label -> UMLS CUI   <- contribution #7's
-                                                          joint UMLS<->RadLex link
-        parent                261  is-a edges
-        all_children           65  parent -> descendants
-        possible_attribute_of 309  finding -> anatomies it MAY occupy
-        must_be_attribute_of  294  finding -> anatomies it MUST occupy
-        bilateral_abnormality 422  laterality flags
-
-This module is STANDALONE and additive: it does not modify
-`07_kg_retrieval.py`, which is symlinked into code_llava/, code_chexagent/
-and code_Qwen3/ and is used by runs in flight.
-
-TIER DISCIPLINE (plan §6.1)
----------------------------
-  Tier 1  synonym / canonical                  -> prompt
-  Tier 2  BOTH endpoints tied to this patient  -> prompt
-  Tier 3  target NOT in note and NOT in CXR    -> VERIFIER ONLY
-
-`is_a` edges over findings actually present in this patient's CXR are Tier 2:
-the child endpoint is in the image, the parent is its ontological class. The
-anatomy constraints (`must_be_attribute_of`) are Tier 3 defeaters -- they can
-refute a claim but must never enter the prompt.
-
-Usage
------
-    python3 07b_kg_semantics.py --demo          # show what it emits on real records
-    python3 07b_kg_semantics.py --stats         # coverage over the finding vocabulary
-"""
+"""Chest ImaGenome semantic relations for the knowledge graph."""
 from __future__ import annotations
 
 import argparse

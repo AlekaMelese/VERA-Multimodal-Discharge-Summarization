@@ -1,23 +1,4 @@
-"""
-02_split_dataset.py — Step 2 of v2 (multimodal) implementation.
-
-Splits multimodal_records.jsonl into patient-disjoint train / val / test sets.
-
-  Input:  ../Data/multimodal_records.jsonl
-  Output: ./data/multimodal_train.jsonl
-          ./data/multimodal_val.jsonl
-          ./data/multimodal_test.jsonl
-          ./data/splits_summary.csv
-
-Key property:
-  PATIENT-DISJOINT split.  Every record of one subject_id goes to EXACTLY ONE of
-  the three splits — never crosses train/val/test.  This is the only way to avoid
-  data leakage in clinical evaluation.
-
-Defaults:
-  train : val : test = 0.80 : 0.10 : 0.10
-  seed = 42  (deterministic so the split is reproducible)
-"""
+"""Split the records 80:10:10 at the patient level."""
 
 from __future__ import annotations
 

@@ -1,14 +1,4 @@
-"""
-models_config.py — single source of truth for the 6 core + 2 reserve VLMs.
-
-All training (06), inference (08), evaluation (10) and stress-test (11) scripts
-must import from here.  Never hard-code a model id or output path elsewhere.
-
-Folder convention:
-  runs/<short_name>/<timestamp>/   ← LoRA adapters + run_summary.json
-  runs/<short_name>/generated/     ← decoded predictions per test split
-  runs/<short_name>/evaluated/     ← evaluation metric JSON / CSV
-"""
+"""Model identifiers and output folders for the vision-language models."""
 
 from __future__ import annotations
 

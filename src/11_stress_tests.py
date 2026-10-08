@@ -1,33 +1,4 @@
-"""
-11_stress_tests.py — Step 11 of v2 (multimodal): three stress tests.
-
-Implements v2.md §11.370.  All three tests reuse the existing pipeline (no
-new training) and produce three extra rows for the results table:
-
-  1. Negative-Patient Swap (leakage validation)
-       Shuffle: feed Patient A's note + Patient B's CXR.
-       Expectation: cross-modal hallucination rate / verifier rejection rate
-       SPIKES vs. the matched baseline → leakage-safe is empirically true.
-
-  2. Counterfactual Injection (verifier sensitivity / specificity)
-       Add a synthetic false statement (e.g. "severe cardiomegaly") to a
-       note whose CXR shows normal heart size, regenerate, and measure
-       how often the verifier catches the injected contradiction.
-
-  3. Negative-Retrieval (CRAG relevance grader validation)
-       Inject K irrelevant KG facts into the candidate pool per sample;
-       measure how many CRAG drops before they reach the prompt.
-
-Outputs go to runs/<short_name>/evaluated/stress_<test>_<ts>.json with
-per-test metrics aligned to the §11 expectations.
-
-Usage:
-  # All three on a 200-example subsample
-  python 11_stress_tests.py --model medgemma_1.5_4b \\
-      --baseline runs/medgemma_1.5_4b/generated/test_<ts>.jsonl \\
-      --limit 200 \\
-      --tests swap counterfactual negative_retrieval
-"""
+"""Stress-test utilities used by 12_negative_retrieval_test.py."""
 
 from __future__ import annotations
 

@@ -1,47 +1,5 @@
 #!/usr/bin/env python3
-"""07c — UMLS relational layer: the clinical edges the KG has never had.
-
-WHY
----
-`07_kg_retrieval.py` emits exactly three relation types:
-
-    canonical_form   37%   renames a note term        (no new information)
-    abbreviation_of  22%   17-entry dictionary        (no new information)
-    has_finding      41%   Chest ImaGenome labels     (dominated by "lung opacity")
-
-Measured consequences of having no edges: Tier-1 KG removal is null on all
-four models (max 1.1pp); ft_mm == raft on LLaVA; RAFT's eval_loss is
-marginally WORSE than ft_mm (1.4143 vs 1.4028). The Chest ImaGenome ontology
-cannot fix this -- its hierarchy is only safe upward (`lung opacity is_a
-opacity`), which LOSES information; the informative direction is Tier 3 and
-correctly banned from the prompt by §6.1.
-
-MRREL is the only source available to this project that asserts something the
-note does not already say:
-
-    may_treat            hypertension  ->  lisinopril
-    causative_agent_of   S. pneumoniae ->  pneumonia
-    has_finding_site     pneumonia     ->  lung structure
-    associated_with      CHF           ->  pulmonary edema
-
-TIER DISCIPLINE (§6.1) -- enforced by `facts_for_cuis()`
---------------------------------------------------------
-    Tier 2  BOTH endpoints are concepts in this patient's note/CXR  -> prompt
-    Tier 3  target NOT present in note and NOT in CXR               -> VERIFIER ONLY
-
-Tier 3 is where the "HTN -> Lisinopril" hallucination risk (§18) lives: a
-`may_treat` edge to a drug the patient was never given must never enter the
-prompt, but is a legitimate defeater for the verifier.
-
-This module is STANDALONE. It does not modify `07_kg_retrieval.py`, which is
-symlinked into code_llava/, code_chexagent/ and code_Qwen3/.
-
-Usage
------
-    python3 07c_umls_relations.py --build     # parse RRF -> compact index
-    python3 07c_umls_relations.py --stats     # what the index contains
-    python3 07c_umls_relations.py --lookup C0020538
-"""
+"""UMLS clinical relations for the knowledge graph."""
 from __future__ import annotations
 
 import argparse

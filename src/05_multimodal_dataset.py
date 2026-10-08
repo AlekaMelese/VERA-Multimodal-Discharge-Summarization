@@ -1,25 +1,4 @@
-"""
-05_multimodal_dataset.py — Step 5 of v2 (multimodal) implementation.
-
-Model-AGNOSTIC PyTorch Dataset.  Returns raw fields per record:
-  • subject_id, study_id, note_id  (provenance)
-  • input_note     (str)           — cleaned discharge note
-  • image          (PIL.Image)     — lazy-loaded 512×512 cached JPG
-  • report         (str)           — cleaned radiology report
-  • target         (str)           — cleaned BHC narrative
-
-No tokenization, no image transform, no normalisation.  Those are model-specific
-and happen in a per-model collator (step 6+).
-
-Quick smoke-test (no torch required to instantiate; needs torch only for DataLoader):
-  python3 05_multimodal_dataset.py            # checks train+val+test sizes
-  python3 05_multimodal_dataset.py --show 3   # prints first 3 records
-
-Programmatic use:
-  from multimodal_dataset import MultimodalDataset
-  ds = MultimodalDataset("train")
-  print(len(ds), ds[0]["subject_id"])
-"""
+"""PyTorch dataset that returns the note, the radiology report and the CXR of each record."""
 
 from __future__ import annotations
 

@@ -1,38 +1,4 @@
-"""
-04b_clean_text.py — focused medical-text cleaner.
-
-Diagnostic finding: with `max_length=4096`, real records routinely hit a
-prompt length of 3,700+ tokens, leaving only ~400 tokens for the target.
-The model is being trained on truncated mid-sentence BHCs → loss above
-vocab-uniform.
-
-This script runs AFTER 04_preprocess.py and produces:
-  data/multimodal_{split}_cleaned.jsonl
-
-Cleaning rules (conservative — every change is reported in the manifest):
-
-  Input note (`input_note`)
-    - Collapse runs of whitespace
-    - Strip leftover PHI placeholders ("___", "___,", "___.", "[**...**]")
-    - Cap at MAX_NOTE_CHARS (default 8,000 chars ≈ 2,000 tokens)
-        → truncates the END (head-of-note is usually structured / important)
-
-  Target BHC (`target_bhc`)
-    - Strip leading whitespace, collapse runs
-    - Strip mid-narrative "# Section:" markers that look like dictation
-      dividers (these confuse a continuous narrative generator)
-    - DROP record if target < MIN_TARGET_CHARS (default 200)
-    - DROP record if target > MAX_TARGET_CHARS (default 4,000)
-
-  Other
-    - DROP record if image file missing or unreadable
-
-Outputs a summary JSON next to the cleaned JSONLs.
-
-Usage:
-  python 04b_clean_text.py                              # all 3 splits
-  python 04b_clean_text.py --split train --max-note-chars 6000
-"""
+"""Remove de-identification placeholders and formatting artifacts from the text."""
 
 from __future__ import annotations
 

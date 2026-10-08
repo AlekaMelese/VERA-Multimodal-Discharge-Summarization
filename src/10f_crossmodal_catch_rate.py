@@ -1,36 +1,4 @@
-"""10f_crossmodal_catch_rate.py — RQ2: how many hallucinations does cross-modal
-verification catch that a text-only NLI verifier would have missed entirely?
-
-This is the quantitative answer to RQ2 ("Does cross-modal KG verification catch
-hallucinations that text-only NLI misses?") and to the paper's motivating
-premise. Unlike the RQ1 analysis in 10e_image_relevant_analysis.py, it does not
-depend on the baseline/multimodal ablation cells at all, so it is unaffected by
-the train/inference mismatches documented in "Recommended Approach (v2).md"
-§9.1.1 -- it only asks which SIGNAL fired on each refuted claim.
-
-Definition (mirrors ClaimVerdict.label in 09_verifier.py):
-  text-NLI catch  : text_nli == "contradiction"
-  cross-modal     : visual == "contradiction"  OR  kg_flag
-                    OR  (n_defeater > 0 AND n_defeater > n_pro)
-  CROSS-MODAL ONLY: cross-modal fired AND text-NLI did not
-                    -> exactly the claims a text-only pipeline would have
-                       silently accepted as non-hallucinated.
-
-Pure re-read of persisted verdicts -- no GPU, no model load, no regeneration.
-
-Usage:
-  # one config
-  python 10f_crossmodal_catch_rate.py \\
-      --verdicts "runs/<m>/evaluated/<CONFIG>/*_verdicts_*.jsonl"
-
-  # several at once (label=glob), e.g. across models from Third/
-  python 10f_crossmodal_catch_rate.py \\
-      --named "MedGemma RAFT-mm=code/runs/medgemma_27b/evaluated/MedGemma_RAFT_multimodal/*_verdicts_*.jsonl" \\
-      --named "Qwen3-VL RAFT-mm=code_Qwen3/runs/qwen3_vl_32b/evaluated/Qwen3_RAFT_multimodal/*_verdicts_*.jsonl" \\
-      --out rq2_catch_rate.json
-
-Symlinked into code_llava/, code_chexagent/, code_Qwen3/ alongside 09_verifier.py.
-"""
+"""Count the claims refuted only by the CXR or the knowledge graph."""
 from __future__ import annotations
 
 import argparse

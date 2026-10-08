@@ -1,42 +1,4 @@
-"""
-01_build_multimodal_join.py — Step 1 of v2 (multimodal) implementation.
-
-Joins three local data sources into a single training-ready JSONL:
-  • mimic.csv                                 — text discharge notes + BHC targets
-  • mimic-cxr-reports/                        — free-text radiology reports
-  • physionet.org/2.1.0/files/                — downloaded CXR JPGs (Option B + pilot)
-
-Output:
-  multimodal_records.jsonl  — one record per (patient note, CXR, report) triple
-  multimodal_records_summary.csv — coverage summary
-
-Each line in the JSONL is a JSON object:
-{
-  "subject_id":       "10000032",
-  "study_id":         "50414267",
-  "note_id":          "10000032-DS-21",
-  "input_note":       "<SEX> F <SERVICE> MEDICINE ...",
-  "target_bhc":       "Patient was admitted for ...",
-  "cxr_image_path":   "physionet.org/2.1.0/files/p10/p10000032/s50414267/<dicom>.jpg",
-  "radiology_report": "FINAL REPORT  CHEST RADIOGRAPH ...",
-  "input_tokens":     "414",
-  "target_tokens":    "220"
-}
-
-Assumptions
------------
-• mimic.csv columns: note_id, input, target, input_tokens, target_tokens
-  - note_id format: "<subject_id>-DS-<seq>"  → subject_id is the prefix
-• We keep the first note per patient by default (Option B = one CXR per patient,
-  so one (note, CXR) pair is the natural unit).
-• Each downloaded JPG that has a matching note + report becomes one record.
-• Patients with no matching note in mimic.csv are skipped.
-• JPGs whose study_id has no .txt report on disk are skipped.
-
-Usage
------
-  python3 01_build_multimodal_join.py
-"""
+"""Join clinical notes, radiology reports and CXR images into multimodal records."""
 
 from __future__ import annotations
 

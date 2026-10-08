@@ -1,29 +1,4 @@
-"""
-09_verifier.py — Step 9 of v2 (multimodal): the verifier sub-pipeline.
-
-Implements v2.md §11 (Verifier sub-pipeline, multimodal-extended).  Five
-sub-steps over each generated BHC:
-
-  1. Atomic claim decomposition  (FActScore-style sentence/claim splitting)
-  2. Evidence retrieval          (BM25 over note + radiology report)
-  3. Sentence-level NLI          (BioBERT-MedNLI on (claim, evidence))
-  4. Visual verifier             (MedGemma zero-shot VQA on (claim, CXR))
-  5. Joint KG fact-check         (Chest ImaGenome + UMLS contradictions)
-
-Outputs per-claim verdicts:
-  SUPPORTED      — both text NLI and visual verifier agree it's supported
-  REFUTED        — at least one explicit contradiction
-  NOT_ENOUGH_INFO — neither support nor refutation found
-
-Graceful-degradation:
-  • BioBERT-MedNLI missing → text NLI returns NEI
-  • Visual verifier off → visual returns NEI (only text NLI used)
-  • Chest ImaGenome / UMLS missing → KG fact-check is a no-op
-
-Usage:
-  python 09_verifier.py --model medgemma_1.5_4b --predictions \\
-      runs/medgemma_1.5_4b/generated/test_20260605-120000.jsonl
-"""
+"""Cross-modal claim verification against the text, the CXR and the knowledge graph."""
 
 from __future__ import annotations
 

@@ -1,32 +1,4 @@
-"""
-04_preprocess.py — Step 4 of v2 (multimodal) implementation.
-
-Light, model-agnostic preprocessing.  Each VLM (MedGemma, LLaVA-Med, CheXagent,
-Qwen3-VL, Phi-4-MM, PaliGemma 2) has its own image transform + tokenizer that
-runs later in a per-model collator (step 6+).  Here we only do what is shared:
-
-  • Resize every JPG to an intermediate 512×512 size + JPEG q=95.
-    (Each model's processor will resize again to its native input size.)
-  • Clean text fields (strip / normalise whitespace; collapse de-identification
-    placeholders like '___').
-  • Do NOT tokenize.  That happens per-model.
-
-Inputs:
-  data/multimodal_train_clean.jsonl
-  data/multimodal_val_clean.jsonl
-  data/multimodal_test_clean.jsonl
-
-Outputs:
-  data/preprocessed/images/<dicom_id>.jpg          (resized cached images)
-  data/multimodal_train_preprocessed.jsonl         (paths point to the cache)
-  data/multimodal_val_preprocessed.jsonl
-  data/multimodal_test_preprocessed.jsonl
-  data/preprocess_summary.csv
-
-Usage:
-  python3 04_preprocess.py              # full run
-  python3 04_preprocess.py --pilot 100  # smoke-test on the first 100 records
-"""
+"""Light, model-agnostic preprocessing of the text and the CXR images."""
 
 from __future__ import annotations
 

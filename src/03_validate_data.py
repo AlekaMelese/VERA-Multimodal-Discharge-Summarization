@@ -1,22 +1,4 @@
-"""
-03_validate_data.py — Step 3 of v2 (multimodal) implementation.
-
-Validates the patient-disjoint splits before any training starts:
-
-  • Every JPG opens cleanly with PIL (catches corruption / partial downloads)
-  • Image dimensions and mode are reasonable
-  • Text fields (input_note, target_bhc, radiology_report) are non-empty
-  • Token-length stats per split (useful for choosing MAX_SEQ_LEN later)
-
-Inputs:
-  data/multimodal_train.jsonl
-  data/multimodal_val.jsonl
-  data/multimodal_test.jsonl
-
-Outputs:
-  data/validation_report.csv  — per-split summary
-  data/broken_records.jsonl   — any records that failed validation (empty if all OK)
-"""
+"""Validate the records and images of each split before training."""
 
 from __future__ import annotations
 
