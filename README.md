@@ -250,14 +250,14 @@ The five views after the summary are strictly extractive: none calls a language 
     ├── 01_multimodal_dataset.py    # PyTorch dataset (note + report + CXR)
     ├── 02_train_lora_fsdp.py       # LoRA fine-tuning (FT and RAFT), fully sharded
     ├── 03_kg_retrieval.py          # Joint KG retrieval with the admissibility rule
-    ├── 03b_kg_semantics.py         # KG relation semantics
-    ├── 03c_umls_relations.py       # UMLS relations
+    ├── 03a_kg_semantics.py         # KG relation semantics
+    ├── 03b_umls_relations.py       # UMLS relations
     ├── 04_generate.py              # Three-pass summary generation
     ├── 05_verifier.py              # Cross-modal claim verification
     ├── 06_evaluate.py              # Reference-based and concept metrics
-    ├── 08_crossmodal_catch_rate.py# Claims refuted only by the CXR or the graph
-    ├── 09_stress_tests.py          # Stress-test utilities (helper functions used by 12)
-    └── 10_negative_retrieval_test.py # Negative-retrieval stress test (run with --limit 1000)
+    ├── 07_crossmodal_catch_rate.py# Claims refuted only by the CXR or the graph
+    ├── 08_stress_tests.py          # Stress-test utilities (helper functions used by 12)
+    └── 09_negative_retrieval_test.py # Negative-retrieval stress test (run with --limit 1000)
 ```
 
 The scripts are numbered in pipeline order. The data folder is set with the `VERA_DATA_DIR` environment variable; other paths are relative to the repository.
