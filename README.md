@@ -257,7 +257,7 @@ The five views after the summary are strictly extractive: none calls a language 
     ├── 06_evaluate.py              # Reference-based and concept metrics
     ├── 07_crossmodal_catch_rate.py# Claims refuted only by the CXR or the graph
     ├── 08_stress_tests.py          # Stress-test utilities (helper functions used by 12)
-    └── 09_negative_retrieval_test.py # Negative-retrieval stress test (run with --limit 1000)
+    └── 09_negative_retrieval_test.py # Negative-retrieval stress test
 ```
 
 The scripts are numbered in pipeline order. The data folder is set with the `VERA_DATA_DIR` environment variable; other paths are relative to the repository.
