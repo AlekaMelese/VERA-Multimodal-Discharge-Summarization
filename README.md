@@ -247,19 +247,17 @@ The five views after the summary are strictly extractive: none calls a language 
 ├── requirements.txt
 ├── images/                         # Figures used in this README
 └── src/
-    ├── 04_preprocess.py            # Text and image preprocessing
-    ├── 04b_clean_text.py           # Placeholder and formatting cleanup
-    ├── 05_multimodal_dataset.py    # PyTorch dataset (note + report + CXR)
-    ├── 06_train_lora_fsdp.py       # LoRA fine-tuning (FT and RAFT), fully sharded
-    ├── 07_kg_retrieval.py          # Joint KG retrieval with the admissibility rule
-    ├── 07b_kg_semantics.py         # KG relation semantics
-    ├── 07c_umls_relations.py       # UMLS relations
-    ├── 08_generate.py              # Three-pass summary generation
-    ├── 09_verifier.py              # Cross-modal claim verification
-    ├── 10_evaluate.py              # Reference-based and concept metrics
-    ├── 10f_crossmodal_catch_rate.py# Claims refuted only by the CXR or the graph
-    ├── 11_stress_tests.py          # Stress-test utilities (helper functions used by 12)
-    └── 12_negative_retrieval_test.py # Negative-retrieval stress test (run with --limit 1000)
+    ├── 01_multimodal_dataset.py    # PyTorch dataset (note + report + CXR)
+    ├── 02_train_lora_fsdp.py       # LoRA fine-tuning (FT and RAFT), fully sharded
+    ├── 03_kg_retrieval.py          # Joint KG retrieval with the admissibility rule
+    ├── 03b_kg_semantics.py         # KG relation semantics
+    ├── 03c_umls_relations.py       # UMLS relations
+    ├── 04_generate.py              # Three-pass summary generation
+    ├── 05_verifier.py              # Cross-modal claim verification
+    ├── 06_evaluate.py              # Reference-based and concept metrics
+    ├── 08_crossmodal_catch_rate.py# Claims refuted only by the CXR or the graph
+    ├── 09_stress_tests.py          # Stress-test utilities (helper functions used by 12)
+    └── 10_negative_retrieval_test.py # Negative-retrieval stress test (run with --limit 1000)
 ```
 
 The scripts are numbered in pipeline order. The data folder is set with the `VERA_DATA_DIR` environment variable; other paths are relative to the repository.
