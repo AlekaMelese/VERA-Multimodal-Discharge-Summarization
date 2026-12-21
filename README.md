@@ -247,10 +247,6 @@ The five views after the summary are strictly extractive: none calls a language 
 ├── requirements.txt
 ├── images/                         # Figures used in this README
 └── src/
-    ├── models_config.py            # Model ids and output folders
-    ├── 01_build_multimodal_join.py # Join notes, reports and CXR images into records
-    ├── 02_split_dataset.py         # Patient-level 80:10:10 split
-    ├── 03_validate_data.py         # Record validation
     ├── 04_preprocess.py            # Text and image preprocessing
     ├── 04b_clean_text.py           # Placeholder and formatting cleanup
     ├── 05_multimodal_dataset.py    # PyTorch dataset (note + report + CXR)
